@@ -132,9 +132,6 @@ class BackProp:
 
 		self.adjustWeights()
 
-def column(matrix, index):
-	return [row[index] for row in matrix]
-
 #driver code
 if __name__ == "__main__":
 	layerCount = 5
@@ -196,7 +193,7 @@ if __name__ == "__main__":
 
 			bp.backPropagate(bp.targetData, bp.data, i)
 			index = len(bp.targetData[0]) - 1
-			rmse = bp.rootMeanSquaredError(column(bp.targetData, index), column(bp.data, index))
+			rmse = bp.rootMeanSquaredError(bp.targetData[:,index], bp.data[:,index])
 			
 			if(oldRmse == rmse and rmse > 0.1):
 				rmseCount += 1
